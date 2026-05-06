@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تنزيل تطبيق نظام بطاقات الطلاب</title>
+  <meta name="description" content="تطبيق Android لربط ومسح بطاقات NFC الخاصة بالطلاب">
+  <meta name="theme-color" content="#0b1d25">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%}
+    body{
+      font-family:-apple-system,Segoe UI,Tahoma,Arial,sans-serif;
+      background:linear-gradient(180deg,#0a242f 0%,#06131a 60%);
+      color:#e8edf2;direction:rtl;
+      padding:24px 16px;
+    }
+    .wrap{max-width:560px;margin:0 auto}
+    .hero{
+      background:linear-gradient(135deg,#163b46 0%,#0b1d25 100%);
+      border:1px solid #1d3848;border-radius:28px;padding:28px;
+      text-align:center;margin-bottom:18px;
+    }
+    .hero h1{font-size:24px;line-height:1.4;font-weight:900;margin-bottom:10px}
+    .hero p{font-size:15px;color:#a0adb5;line-height:1.6}
+    .icon{
+      width:80px;height:80px;border-radius:24px;margin:0 auto 16px;
+      background:rgba(56,214,198,.13);
+      display:flex;align-items:center;justify-content:center;
+      font-size:40px;
+    }
+    .card{
+      background:#112b35;border:1px solid #1d3848;border-radius:22px;
+      padding:22px;margin-bottom:16px;
+    }
+    .card h2{font-size:18px;margin-bottom:12px;font-weight:800}
+    .dl-btn{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      width:100%;padding:18px 24px;
+      background:#38d6c6;color:#032a29;
+      border-radius:18px;font-weight:900;font-size:17px;
+      text-decoration:none;border:none;cursor:pointer;
+      margin-top:12px;
+    }
+    .dl-btn:hover,.dl-btn:focus{opacity:.92;transform:translateY(-1px)}
+    .dl-btn:active{transform:translateY(0)}
+    .meta{color:#a0adb5;font-size:13px;text-align:center;margin-top:10px}
+    .qr{
+      background:#fff;padding:14px;border-radius:18px;
+      display:inline-block;margin-top:12px;
+    }
+    .qr img{display:block;width:200px;height:200px}
+    .qr-label{color:#a0adb5;font-size:13px;margin-bottom:8px;text-align:center}
+    .qr-url{
+      color:#a0adb5;font-size:11px;direction:ltr;
+      font-family:Consolas,Monaco,monospace;margin-top:8px;
+      word-break:break-all;
+    }
+    .qr-wrap{text-align:center;margin-top:14px}
+    ol{padding-right:22px;line-height:2;color:#cbd1d6}
+    ol li{margin-bottom:4px;font-size:14px}
+    ol li b{color:#38d6c6;font-weight:700}
+    .warn{
+      background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.2);
+      border-radius:14px;padding:12px 14px;
+      color:#ffb454;font-size:13px;line-height:1.6;
+      margin-top:14px;
+    }
+    code{
+      background:#0b1d25;padding:2px 6px;border-radius:6px;
+      font-family:Consolas,Monaco,monospace;font-size:12px;
+      color:#38d6c6;direction:ltr;display:inline-block;
+    }
+    footer{text-align:center;color:#5a6772;font-size:12px;padding:18px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="icon">📱</div>
+      <h1>نظام بطاقات الطلاب</h1>
+      <p>تطبيق Android لربط بطاقات NFC ببيانات الطلاب وإشعار أولياء الأمور عند الوصول والخروج.</p>
+    </div>
+
+    <div class="card">
+      <h2>تنزيل التطبيق</h2>
+      <a id="dlBtn" class="dl-btn" download="StudentNFC.apk" href="#">
+        ⬇ تنزيل APK
+      </a>
+      <div class="meta" id="dlMeta">للأجهزة العاملة بنظام Android</div>
+
+      <div class="qr-wrap">
+        <div class="qr-label">أو امسح هذا الكود من جوال آخر:</div>
+        <div class="qr"><img id="qrImg" alt="QR" src=""></div>
+        <div class="qr-url" id="qrUrl"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>طريقة التثبيت</h2>
+      <ol>
+        <li>افتح هذه الصفحة من <b>جوال Android</b>.</li>
+        <li>اضغط زر <b>تنزيل APK</b> أعلاه.</li>
+        <li>عند طلب صلاحية، فعّل <b>"Install unknown apps"</b> للمتصفح.</li>
+        <li>افتح الملف من قائمة التنزيلات واضغط <b>Install</b>.</li>
+        <li>افتح التطبيق ثم <b>الإعدادات</b> وألصق رابط سيرفر المدرسة.</li>
+      </ol>
+      <div class="warn">⚠ لن يعمل على iPhone — التطبيق مخصص لنظام Android فقط.</div>
+    </div>
+
+    <footer>
+      الإصدار 1.0 — نسخة مدرسية
+    </footer>
+  </div>
+
+  <script>
+    // EDIT THESE TWO LINES AFTER UPLOADING THE APK TO GITHUB RELEASES:
+    const GITHUB_USER = "schoolnfc24-cpu";
+    const REPO_NAME = "student-nfc-app";
+    const RELEASE_TAG = "v1.0";
+    const APK_FILENAME = "StudentNFC.apk";
+
+    const apkUrl = `https://github.com/${GITHUB_USER}/${REPO_NAME}/releases/download/${RELEASE_TAG}/${APK_FILENAME}`;
+
+    document.getElementById("dlBtn").href = apkUrl;
+    document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(window.location.href)}`;
+    document.getElementById("qrUrl").textContent = window.location.href;
+  </script>
+</body>
+</html>
